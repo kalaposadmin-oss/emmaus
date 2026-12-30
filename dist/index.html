@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#233d36">
+<title>Desa Emmaus · Pulang ke Desa</title>
+<link rel="icon" href="./desa.svg">
+<link rel="stylesheet" href="./game.css">
+<link rel="preload" href="./vendor/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" id="icons" aria-hidden="true">
+<defs>
+ <symbol id="map" viewBox="0 0 24 24"><path d="M3 5.5 9 3l6 3 6-2.5v15L15 21l-6-3-6 2.5zM9 3v15m6-12v15"/></symbol>
+ <symbol id="gear" viewBox="0 0 24 24"><path d="M9.6 2h4.8l.55 2.47 1.82 1.04 2.35-.73 2.4 4.2-1.83 1.69v2.58l1.83 1.75-2.4 4.2-2.42-.69-1.81 1.02L14.4 22H9.6l-.55-2.47-1.83-1.04-2.35.73L2.48 15l1.83-1.69v-2.58L2.48 9l2.4-4.2 2.42.69 1.81-1.02Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+ <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+ <symbol id="quest" viewBox="0 0 24 24"><path d="m12 1 9.5 11L12 23 2.5 12Z" fill="#ffcb60" stroke="#ffdc89" stroke-width="1.1"/><path d="M12 7.1v5.5m0 3.4v.1" stroke="#57401f" stroke-width="2.6"/></symbol>
+ <symbol id="done" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+ <symbol id="mouse" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="6.5"/><path d="M12 6v3"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="M12 2v20M5 9h14"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+ <symbol id="talk" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 3C8 3 2.5 7.6 2.5 14.2c0 4 2 7.2 6.1 9.4l-1.3 6.1 7.1-4.2C23.9 26 29.5 21 29.5 14.2 29.5 7.7 24 3 16 3Z"/><path d="M10 14.5h.1m5.9 0h.1m5.9 0h.1" stroke="#60412a" stroke-width="3.5"/></symbol>
+ <symbol id="run" viewBox="0 0 32 32"><g stroke-width="3.15"><circle cx="22" cy="5" r="3.3" fill="currentColor" stroke="none"/><path d="m7 11 5-3 6 2 3.7 5h5.5M18 10l-5 8 6.3 3.3L18 29M3 23h6l4.5-5.6" /><path d="m16.6 10.9-3 5.4" stroke-width="5.3"/></g><path d="M2 15h6m-3 3h2"/></symbol>
+ <symbol id="jump" viewBox="0 0 32 32"><circle cx="15" cy="6" r="3.15" fill="currentColor" stroke="none"/><g stroke-width="3.3"><path d="m5 8 5 4 8-1.5L25 3M12 12l4.5 7 6.7-2 4.1 5.8M16 19.5l-4 6-7-2"/><path d="m13.8 11.7 2.8 6.7" stroke-width="5.4"/></g></symbol>
+ <symbol id="door" viewBox="0 0 24 24"><path d="M5 21V9a7 7 0 0 1 14 0v12ZM14 13h.1"/></symbol>
+</defs>
+</svg>
+<main id="game" aria-label="Petualangan 3D Desa Emmaus">
+<canvas id="world" aria-label="Desa Emmaus tiga dimensi"></canvas><canvas id="fx"></canvas>
+<div id="grade"></div>
+<div class="hud">
+<section class="corner">
+ <div class="place"><img src="./desa.svg" alt=""><div><h1 id="where">Desa Emmaus</h1><div class="time"><svg><use href="#sun"/></svg>Sore hari</div></div></div>
+ <button id="mission" title="Lihat perjalanan" aria-label="Lihat perjalanan"><svg><use id="questIcon" href="#quest"/></svg><span id="goal">Temui Nenek</span><small id="meters"></small></button>
+</section>
+<nav>
+ <button id="atlas" class="round" aria-label="Peta desa" title="Peta desa (M)"><svg><use href="#map"/></svg></button>
+ <button id="audio" class="round" aria-label="Aktifkan suara" title="Aktifkan suara"><svg><use href="#mute"/></svg></button>
+ <button id="options" class="round" aria-label="Pengaturan" title="Pengaturan (Esc)"><svg><use href="#gear"/></svg></button>
+</nav>
+<button id="marker" aria-label="Dekati Nenek"><svg><use href="#talk"/></svg><span>Nenek</span></button>
+<div id="stick" role="group" aria-label="Joystick untuk berjalan"><i></i><i></i><i></i><i></i><div id="nub"></div></div>
+<div id="hints"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Jalan</span><span><svg><use href="#mouse"/></svg> Geser kamera</span><span><kbd>E</kbd> Interaksi</span></div>
+<aside>
+ <button id="sprint" class="round" title="Lari (Shift)" aria-label="Lari" aria-pressed="false"><svg><use href="#run"/></svg></button>
+ <button id="leap" class="round" title="Lompat (Spasi)" aria-label="Lompat"><svg><use href="#jump"/></svg></button>
+</aside>
+<button hidden id="action"><kbd>E</kbd><span></span></button>
+</div>
+<div id="toast" hidden role="status"></div>
+</main>
+<div id="cover"><img src="./desa.svg" alt=""><h1>Desa Emmaus</h1><p>Menyiapkan perjalanan…</p></div>
+<dialog id="panel">
+ <header><h2></h2><button id="closePanel" aria-label="Tutup"><svg><use href="#close"/></svg></button></header>
+ <section id="details"></section>
+</dialog>
+<dialog id="speech"><label></label><p></p><button class="primary">Lanjut</button></dialog>
+<script type="module" src="./game.js"></script>
+</body>
+</html>
