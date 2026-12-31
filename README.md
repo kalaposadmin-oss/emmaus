@@ -1,23 +1,41 @@
 # Desa Emmaus
 
-Prototipe web satu pemain untuk bab Pulang ke Emmaus. Pemain bisa berjalan bebas, menyapa Nenek, masuk ke rumah dan kapel, duduk, lalu kembali ke Nenek. Progres cerita disimpan di localStorage dengan kunci emmausChapter. Posisi awal kembali ke jalan masuk setiap kali sesi dimulai.
+Prototipe web 3D satu pemain untuk bab **Pulang ke Emmaus**, dibuat dengan Three.js. Pemain dapat berjalan di desa, menyapa Nenek, masuk ke rumah dan kapel, duduk, lalu melanjutkan cerita. Progres bab tersimpan di `localStorage` pada perangkat pemain.
 
-## Menjalankan
+## Status v0.1.0
 
-Sajikan folder dist lewat server berkas statis di peramban modern yang mendukung modul JavaScript dan DecompressionStream. Semua aset permainan tersimpan di dist. Tidak ada layanan eksternal yang dibutuhkan untuk permainan.
+Yang sudah ada: eksplorasi desa, karakter dan animasi, interaksi dialog, rumah dan kapel, kontrol keyboard serta simulator sentuh, dan penyimpanan progres lokal.
 
-- Jalankan node village.mjs setelah mengubah model bangunan atau tata cahaya. Proses ini menulis ulang tiga pasang berkas .bin dan .json.
-- Jalankan node verify.mjs untuk menguji struktur model, animasi, titik awal, tabrakan, dan rute cerita.
-- Versi Three.js dan font tercatat di package-lock.json. Modul dan font yang disajikan bersama aplikasinya berada di dist/vendor beserta lisensinya.
+Yang masih berupa rencana: akun umat, desa bersama, multiplayer, polling desain, pendalaman iman bersama, kontribusi pembangunan gereja, dan kunjungan nyata.
 
-## Struktur
+## Jalankan di komputer
 
-- village.mjs dan light.mjs membuat geometri dan pencahayaan statis setiap area.
-- dist/shapes.js dan dist/people.js membentuk aset asli serta animasi karakter.
-- dist/engine.js memuat model, lalu merender dengan WebGL 2 atau rasterisasi CPU saat WebGL tidak tersedia.
-- dist/game.js mengatur masukan, dialog, kamera, perpindahan area dan bab. Fungsi goal dan getAction mengatur misi serta tindakan yang tersedia.
-- dist/motion.js menghitung tabrakan dan rute. dist/sounds.js menghasilkan efek suara ketika diaktifkan pemain.
+Python 3 sudah cukup untuk menyajikan build statis. Dari folder repository:
 
-## Batas versi ini
+```bash
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
+```
 
-Setiap pemain punya progres lokal sendiri. Perubahan desa bersama, akun umat, pemungutan suara, dan alat produksi video belum disertakan.
+Di Windows PowerShell, gunakan `py -3 -m http.server 8080 --bind 127.0.0.1 --directory dist`. Buka <http://127.0.0.1:8080>. Hentikan server dengan `Ctrl+C`.
+
+## Struktur utama
+
+- `dist/` — aplikasi siap disajikan beserta model dan aset runtime.
+- `village.mjs`, `light.mjs` — generator model desa dan pencahayaan.
+- `verify.mjs` — pemeriksaan struktur dan rute cerita.
+- `docs/` — spesifikasi, cerita, arsitektur, panduan visual, inventaris, roadmap, perubahan, pemulihan, dan checklist.
+- Tag Git `v0.1.0` — source baseline asli yang dipulihkan dari checkpoint.
+
+## Dokumen proyek
+
+- [PRD](docs/EMMAUS_PRD.md)
+- [Project Bible](docs/EMMAUS_PROJECT_BIBLE.md)
+- [Arsitektur](docs/EMMAUS_ARCHITECTURE.md)
+- [Panduan visual](docs/EMMAUS_VISUAL_GUIDELINES.md)
+- [Inventaris dunia](docs/EMMAUS_WORLD_INVENTORY.md)
+- [Roadmap](docs/EMMAUS_ROADMAP.md)
+- [Changelog](docs/EMMAUS_CHANGELOG.md)
+- [Backup dan pemulihan](docs/EMMAUS_BACKUP_RECOVERY.md)
+- [Checklist pengujian](docs/EMMAUS_TEST_CHECKLIST.md)
+
+Source dan visual permainan tidak diubah saat menyiapkan repository ini. Informasi aktual dan rencana dijelaskan terpisah di dokumen proyek.
